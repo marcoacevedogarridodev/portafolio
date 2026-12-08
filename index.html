@@ -55,7 +55,6 @@
       cursor: pointer;
     }
 
-    /* IMAGEN DEL AVATAR AL TAMAÑO ORIGINAL (54px) */
     .brand img {
       width: 54px;
       height: 54px;
@@ -65,9 +64,7 @@
       transition: border-color 0.3s;
     }
 
-    .brand:hover img {
-      border-color: var(--accent);
-    }
+    .brand:hover img { border-color: var(--accent); }
 
     .nav-menu { display: flex; align-items: center; gap: 32px; }
 
@@ -139,10 +136,10 @@
 
     .hero-title {
       font-family: var(--font-sans);
-      font-size: clamp(3rem, 6vw, 5.5rem);
-      font-weight: 500; line-height: 1.1;
+      font-size: clamp(2rem, 3.8vw, 3.4rem);
+      font-weight: 500; line-height: 1.15;
       letter-spacing: -0.03em;
-      margin-bottom: 40px; color: var(--text-main);
+      margin-bottom: 32px; color: var(--text-main);
       min-height: 1.2em;
     }
 
@@ -158,11 +155,59 @@
       font-size: clamp(1.1rem, 1.8vw, 1.4rem);
       font-weight: 300; line-height: 1.5;
       max-width: 850px; color: var(--text-muted);
-      margin-bottom: 8px;
+      margin-bottom: 40px;
     }
 
     .texto-hover { transition: color 0.3s ease; cursor: default; }
     .texto-hover:hover { color: var(--accent); }
+
+    /* =========================================
+       BANNER DE CLIENTES - LIMPIO Y SIN FONDOS
+       ========================================= */
+    .clientes-banner-wrapper {
+      width: 100%;
+      max-width: 900px;
+      position: relative;
+      overflow: hidden;
+      padding: 20px 0;
+      /* Difuminado en los bordes */
+      -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+      mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+    }
+
+    .clientes-track {
+      display: flex;
+      align-items: center;
+      width: max-content;
+      animation: scroll-logos 35s linear infinite;
+    }
+    
+    .clientes-banner-wrapper:hover .clientes-track {
+      animation-play-state: paused;
+    }
+
+    .cliente-logo {
+      height: 45px;
+      width: auto;
+      max-width: 160px;
+      margin: 0 35px;
+      object-fit: contain;
+      /* Aquí se aplica la transparencia y difuminado */
+      opacity: 0.3; 
+      transition: all 0.3s ease;
+    }
+
+    /* Al pasar el mouse, recuperan su brillo al 100% y crecen un poco */
+    .cliente-logo:hover {
+      opacity: 1;
+      transform: scale(1.1);
+    }
+
+    @keyframes scroll-logos {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    /* ========================================= */
 
     /* ESTILOS VISTA 2: PROYECTOS */
     .vista-proyectos {
@@ -216,9 +261,11 @@
     .contacto-links { display: flex; flex-direction: column; gap: 10px; width: 100%; }
     .contacto-link {
       display: flex; align-items: center; justify-content: center;
-      background: #161e27; border: 1px solid #2a3542; color: var(--text-main);
-      text-decoration: none; padding: 14px 20px; border-radius: 8px; font-size: 0.95rem; font-weight: 500;
+      background: #161e27; border: 1px solid #2a3542; color: var(--text-muted);
+      text-decoration: none; padding: 10px 16px; border-radius: 8px;
+      font-size: 0.85rem; font-weight: 400;
       transition: all 0.3s;
+      line-height: 1.4;
     }
     .contacto-link:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
 
@@ -242,10 +289,7 @@
       color: var(--accent);
       transform: translateY(-3px);
     }
-    .social-links svg {
-      width: 24px;
-      height: 24px;
-    }
+    .social-links svg { width: 24px; height: 24px; }
 
     /* MODAL DE VIDEO */
     .modal-overlay {
@@ -279,19 +323,25 @@
       .header { padding: 16px 24px; flex-direction: column; gap: 16px; }
       .main-content { padding: 100px 24px 60px; }
       .nav-menu { gap: 20px; }
-      .hero-title { font-size: 3rem; }
+      .hero-title { font-size: 2.2rem; }
       .social-links { bottom: 20px; right: 24px; }
+      .hero-desc { margin-bottom: 30px; }
     }
     @media (max-width: 650px) {
       .grid-produccion { grid-template-columns: repeat(2, 1fr); gap: 10px; }
     }
     @media (max-width: 450px) {
       .grid-produccion { grid-template-columns: 1fr; gap: 12px; }
-      .hero-title { font-size: 2.5rem; }
-      .hero-desc { font-size: 1rem; }
+      .hero-title { font-size: 1.6rem; line-height: 1.25; margin-bottom: 20px; }
+      .hero-desc { font-size: 1rem; margin-bottom: 24px; }
       .vista-contacto h2 { font-size: 1.8rem; }
-      .contacto-link { font-size: 0.85rem; padding: 12px 16px; }
+      .vista-contacto > p { font-size: 0.9rem; margin-bottom: 24px; }
+      .contacto-link { font-size: 0.8rem; padding: 9px 14px; color: var(--text-muted); font-weight: 400; }
       .social-links { right: 50%; transform: translateX(50%); } 
+      
+      /* Banner de clientes en móvil */
+      .cliente-logo { height: 30px; margin: 0 20px; }
+      .clientes-banner-wrapper { max-width: 100%; }
     }
   </style>
 </head>
@@ -300,7 +350,6 @@
   <!-- HEADER FIJO -->
   <header class="header">
     <a class="brand" id="btn-nav-inicio">
-      <!-- La imagen original tal cual -->
       <img src="feli.jpg" alt="Marco Acevedo Garrido" onerror="this.src='https://ui-avatars.com/api/?name=Marco+Acevedo&background=ffffff&color=000&size=200'">
       Marco Acevedo Garrido<span style="color: var(--accent); font-size: 0.8rem;">✔</span>
     </a>
@@ -322,9 +371,34 @@
       <h1 class="hero-title">
         <span class="rol-typewriter"></span><span class="rol-cursor">|</span>
       </h1>
+      
       <div class="hero-desc">
         <p>Especializado en integraciones de agentes IA, arquitecturas RAG y ERPs a medida, <span class="texto-hover">enfocado en escalar automatizaciones complejas.</span></p>
       </div>
+
+      <!-- BANNER DE CLIENTES -->
+      <div class="clientes-banner-wrapper">
+        <div class="clientes-track">
+          
+          <!-- PRIMERA TANDA -->
+          <img src="logo1.png" alt="Ministerio de Salud" class="cliente-logo">
+          <img src="logo2.png" alt="Ministerio de Defensa" class="cliente-logo">
+          <img src="logo3.png" alt="Apiux" class="cliente-logo">
+          <img src="logo4.webp" alt="Ministerio de Defensa Peru" class="cliente-logo">
+          <img src="logo5.png" alt="Informat" class="cliente-logo">
+          <img src="logo6.png" alt="Everwall" class="cliente-logo">
+          
+          <!-- SEGUNDA TANDA (Duplicados para efecto infinito) -->
+          <img src="logo1.png" alt="Ministerio de Salud" class="cliente-logo">
+          <img src="logo2.png" alt="Ministerio de Defensa" class="cliente-logo">
+          <img src="logo3.png" alt="Apiux" class="cliente-logo">
+          <img src="logo4.webp" alt="Ministerio de Defensa Peru" class="cliente-logo">
+          <img src="logo5.png" alt="Informat" class="cliente-logo">
+          <img src="logo6.png" alt="Everwall" class="cliente-logo">
+          
+        </div>
+      </div>
+
     </div>
 
     <!-- VISTA 2: PROYECTOS -->
