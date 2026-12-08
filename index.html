@@ -47,7 +47,7 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 16px;
+      gap: 12px; 
       text-decoration: none;
       color: var(--text-main);
       font-weight: 600;
@@ -62,9 +62,32 @@
       object-fit: cover;
       border: 2px solid transparent;
       transition: border-color 0.3s;
+      flex-shrink: 0;
     }
 
     .brand:hover img { border-color: var(--accent); }
+
+    .brand-symbol {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px; 
+      height: 30px;
+      border-radius: 50%;
+      background-color: #1e2732;
+      color: var(--text-main);
+      font-size: 0.8rem; 
+      font-weight: 600;
+      letter-spacing: -1px;
+      transition: background-color 0.3s, color 0.3s;
+      margin-left: 4px;
+      flex-shrink: 0;
+    }
+    
+    .brand:hover .brand-symbol {
+      background-color: #2a3542;
+      color: var(--accent);
+    }
 
     .nav-menu { display: flex; align-items: center; gap: 32px; }
 
@@ -90,19 +113,6 @@
     }
 
     .nav-link:hover { color: var(--accent); }
-
-    .theme-toggle {
-      width: 40px; height: 40px;
-      border-radius: 50%;
-      background-color: #1e2732;
-      display: flex; align-items: center; justify-content: center;
-      border: none; cursor: pointer;
-      color: var(--text-main);
-      font-size: 1rem; font-weight: 600;
-      letter-spacing: -1px;
-      transition: background-color 0.3s, color 0.3s;
-    }
-    .theme-toggle:hover { background-color: #2a3542; color: var(--accent); }
 
     /* CONTENEDOR PRINCIPAL */
     .main-content {
@@ -162,7 +172,7 @@
     .texto-hover:hover { color: var(--accent); }
 
     /* =========================================
-       BANNER DE CLIENTES - LIMPIO Y SIN FONDOS
+       BANNER DE CLIENTES
        ========================================= */
     .clientes-banner-wrapper {
       width: 100%;
@@ -170,7 +180,6 @@
       position: relative;
       overflow: hidden;
       padding: 20px 0;
-      /* Difuminado en los bordes */
       -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
       mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
     }
@@ -192,12 +201,10 @@
       max-width: 160px;
       margin: 0 35px;
       object-fit: contain;
-      /* Aquí se aplica la transparencia y difuminado */
-      opacity: 0.3; 
+      opacity: 0.2; 
       transition: all 0.3s ease;
     }
 
-    /* Al pasar el mouse, recuperan su brillo al 100% y crecen un poco */
     .cliente-logo:hover {
       opacity: 1;
       transform: scale(1.1);
@@ -211,7 +218,7 @@
 
     /* ESTILOS VISTA 2: PROYECTOS */
     .vista-proyectos {
-      max-width: 800px;
+      max-width: 650px; /* REDUCIDO: Antes era 800px, ahora son más pequeños */
       margin: 0 auto;
       align-items: center;
       text-align: center;
@@ -220,7 +227,7 @@
     .grid-produccion { 
       display: grid; 
       grid-template-columns: repeat(3, 1fr); 
-      gap: 12px; 
+      gap: 24px; /* DUPLICADO: Antes era 12px, ahora es el doble de separación */
       width: 100%; 
     }
     
@@ -326,12 +333,15 @@
       .hero-title { font-size: 2.2rem; }
       .social-links { bottom: 20px; right: 24px; }
       .hero-desc { margin-bottom: 30px; }
+      
+      /* Ocultar el icono en móviles */
+      .brand-symbol { display: none; }
     }
     @media (max-width: 650px) {
-      .grid-produccion { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      .grid-produccion { grid-template-columns: repeat(2, 1fr); gap: 16px; }
     }
     @media (max-width: 450px) {
-      .grid-produccion { grid-template-columns: 1fr; gap: 12px; }
+      .grid-produccion { grid-template-columns: 1fr; gap: 20px; }
       .hero-title { font-size: 1.6rem; line-height: 1.25; margin-bottom: 20px; }
       .hero-desc { font-size: 1rem; margin-bottom: 24px; }
       .vista-contacto h2 { font-size: 1.8rem; }
@@ -351,14 +361,14 @@
   <header class="header">
     <a class="brand" id="btn-nav-inicio">
       <img src="feli.jpg" alt="Marco Acevedo Garrido" onerror="this.src='https://ui-avatars.com/api/?name=Marco+Acevedo&background=ffffff&color=000&size=200'">
-      Marco Acevedo Garrido<span style="color: var(--accent); font-size: 0.8rem;">✔</span>
+      Marco Acevedo Garrido
+      <div class="brand-symbol">{ / }</div>
     </a>
 
     <nav class="nav-menu">
       <a class="nav-link active" id="nav-inicio">inicio</a>
       <a class="nav-link" id="nav-proyectos">proyectos</a>
       <a class="nav-link" id="nav-contacto">contacto</a>
-      <button class="theme-toggle" aria-label="Tema">{ / }</button>
     </nav>
   </header>
 
