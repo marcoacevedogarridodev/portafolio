@@ -60,12 +60,11 @@
       height: 54px;
       border-radius: 50%;
       object-fit: cover;
-      border: 2px solid transparent;
-      transition: border-color 0.3s;
+      border: 2px solid transparent; /* Mantiene el tamaño, pero transparente */
       flex-shrink: 0;
     }
 
-    .brand:hover img { border-color: var(--accent); }
+    /* SE ELIMINÓ EL .brand:hover img QUE PINTABA EL BORDE ROSADO */
 
     .brand-symbol {
       display: flex;
@@ -84,6 +83,7 @@
       flex-shrink: 0;
     }
     
+    /* EL ICONO ES EL ÚNICO QUE SE ILUMINA */
     .brand:hover .brand-symbol {
       background-color: #2a3542;
       color: var(--accent);
@@ -218,7 +218,7 @@
 
     /* ESTILOS VISTA 2: PROYECTOS */
     .vista-proyectos {
-      max-width: 650px; /* REDUCIDO: Antes era 800px, ahora son más pequeños */
+      max-width: 650px; 
       margin: 0 auto;
       align-items: center;
       text-align: center;
@@ -227,7 +227,7 @@
     .grid-produccion { 
       display: grid; 
       grid-template-columns: repeat(3, 1fr); 
-      gap: 24px; /* DUPLICADO: Antes era 12px, ahora es el doble de separación */
+      gap: 24px; 
       width: 100%; 
     }
     
