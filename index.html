@@ -60,11 +60,9 @@
       height: 54px;
       border-radius: 50%;
       object-fit: cover;
-      border: 2px solid transparent; /* Mantiene el tamaño, pero transparente */
+      border: 2px solid transparent;
       flex-shrink: 0;
     }
-
-    /* SE ELIMINÓ EL .brand:hover img QUE PINTABA EL BORDE ROSADO */
 
     .brand-symbol {
       display: flex;
@@ -83,7 +81,6 @@
       flex-shrink: 0;
     }
     
-    /* EL ICONO ES EL ÚNICO QUE SE ILUMINA */
     .brand:hover .brand-symbol {
       background-color: #2a3542;
       color: var(--accent);
@@ -216,18 +213,33 @@
     }
     /* ========================================= */
 
-    /* ESTILOS VISTA 2: PROYECTOS */
+    /* =========================================
+       VISTA 2: PROYECTOS CON PANEL LATERAL
+       ========================================= */
     .vista-proyectos {
-      max-width: 650px; 
+      max-width: 1100px;
       margin: 0 auto;
-      align-items: center;
-      text-align: center;
+      align-items: stretch;
+      text-align: left;
     }
-    
+
+    .proyectos-layout {
+      display: flex;
+      gap: 40px;
+      width: 100%;
+      align-items: flex-start;
+    }
+
+    /* Mitad izquierda: grid de videos */
+    .proyectos-izquierda {
+      flex: 1 1 50%;
+      min-width: 0;
+    }
+
     .grid-produccion { 
       display: grid; 
-      grid-template-columns: repeat(3, 1fr); 
-      gap: 24px; 
+      grid-template-columns: repeat(2, 1fr); 
+      gap: 20px; 
       width: 100%; 
     }
     
@@ -239,6 +251,7 @@
       text-align: left;
     }
     .video-card:hover { transform: translateY(-2px); box-shadow: 0 4px 15px rgba(255,82,119,.15); border-color: var(--accent); }
+    .video-card.activa-card { border-color: var(--accent); box-shadow: 0 4px 15px rgba(255,82,119,.2); }
     
     .video-wrapper { position: relative; width: 100%; aspect-ratio: 16/9; background: #000; overflow: hidden; }
     .video-wrapper video { width: 100%; height: 100%; object-fit: cover; display: block; background: #000; pointer-events: none; }
@@ -254,6 +267,84 @@
     .video-card-body { padding: 8px 10px; }
     .video-card-body h3 { font-size: .75rem; font-weight: 600; color: #ffffff; margin-bottom: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .video-card-body p { font-size: .65rem; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    /* Mitad derecha: panel de descripción dinámica (solo escritorio) */
+    .proyectos-derecha {
+      flex: 1 1 50%;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 20px 0 20px 20px;
+      position: sticky;
+      top: 140px;
+      align-self: flex-start;
+      min-height: 300px;
+    }
+
+    .descripcion-panel {
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .descripcion-panel.cambiando {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+
+    .descripcion-panel .desc-icono {
+      font-size: 2rem;
+      color: var(--accent);
+      margin-bottom: 16px;
+      line-height: 1;
+    }
+
+    .descripcion-panel h2 {
+      font-size: clamp(1.6rem, 2.5vw, 2.2rem);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+      color: var(--text-main);
+    }
+
+    .descripcion-panel .desc-subtitulo {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 18px;
+    }
+
+    .descripcion-panel .desc-texto {
+      font-size: 1rem;
+      font-weight: 300;
+      color: var(--text-muted);
+      line-height: 1.7;
+      margin-bottom: 24px;
+      max-width: 480px;
+    }
+
+    .descripcion-panel .desc-tecnologias {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .desc-tecnologias span {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      background: #161e27;
+      border: 1px solid #2a3542;
+      padding: 5px 12px;
+      border-radius: 20px;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .desc-tecnologias span:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
 
     /* ESTILOS VISTA 3: CONTACTO */
     .vista-contacto {
@@ -276,7 +367,7 @@
     }
     .contacto-link:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
 
-    /* REDES SOCIALES */
+    /* REDES SOCIALES (escritorio: fijas abajo a la derecha) */
     .social-links {
       position: fixed;
       bottom: 30px;
@@ -325,21 +416,42 @@
     }
     .modal-cerrar:hover { color: var(--accent); }
 
-    /* RESPONSIVE */
+    /* =========================================
+       RESPONSIVE
+       ========================================= */
     @media (max-width: 900px) {
       .header { padding: 16px 24px; flex-direction: column; gap: 16px; }
       .main-content { padding: 100px 24px 60px; }
       .nav-menu { gap: 20px; }
       .hero-title { font-size: 2.2rem; }
-      .social-links { bottom: 20px; right: 24px; }
       .hero-desc { margin-bottom: 30px; }
-      
-      /* Ocultar el icono en móviles */
       .brand-symbol { display: none; }
+
+      /* Proyectos: se oculta panel derecho y vuelve el grid a 3 columnas */
+      .proyectos-layout { display: block; }
+      .proyectos-derecha { display: none; }
+      .proyectos-izquierda { width: 100%; }
+      .grid-produccion { grid-template-columns: repeat(3, 1fr); gap: 24px; }
+      .vista-proyectos { max-width: 650px; margin: 0 auto; align-items: center; text-align: center; }
+
+      /* REDES SOCIALES: dejan de ser fijas y quedan centradas al final */
+      .social-links {
+        position: static;
+        transform: none;
+        right: auto;
+        bottom: auto;
+        justify-content: center;
+        width: 100%;
+        padding: 32px 0 24px;
+        margin-top: auto;
+      }
+      .main-content { padding-bottom: 0; }
     }
+
     @media (max-width: 650px) {
       .grid-produccion { grid-template-columns: repeat(2, 1fr); gap: 16px; }
     }
+
     @media (max-width: 450px) {
       .grid-produccion { grid-template-columns: 1fr; gap: 20px; }
       .hero-title { font-size: 1.6rem; line-height: 1.25; margin-bottom: 20px; }
@@ -347,9 +459,7 @@
       .vista-contacto h2 { font-size: 1.8rem; }
       .vista-contacto > p { font-size: 0.9rem; margin-bottom: 24px; }
       .contacto-link { font-size: 0.8rem; padding: 9px 14px; color: var(--text-muted); font-weight: 400; }
-      .social-links { right: 50%; transform: translateX(50%); } 
-      
-      /* Banner de clientes en móvil */
+
       .cliente-logo { height: 30px; margin: 0 20px; }
       .clientes-banner-wrapper { max-width: 100%; }
     }
@@ -413,31 +523,48 @@
 
     <!-- VISTA 2: PROYECTOS -->
     <div class="vista vista-proyectos" id="vista-proyectos">
-      <div class="grid-produccion">
-        <div class="card video-card" data-video-src="1.mp4" data-video-poster="3.png" data-video-titulo="Scraper+IA">
-          <div class="video-wrapper"><video preload="metadata" poster="3.png" muted playsinline><source src="1.mp4" type="video/mp4"></video></div>
-          <div class="video-card-body"><h3>Scraper + IA</h3><p>Web Scraping</p></div>
+      <div class="proyectos-layout">
+
+        <!-- Mitad izquierda: grid de videos -->
+        <div class="proyectos-izquierda">
+          <div class="grid-produccion">
+            <div class="card video-card" data-video-src="1.mp4" data-video-poster="3.png" data-video-titulo="Scraper+IA" data-desc-titulo="Scraper + IA" data-desc-subtitulo="Web Scraping inteligente" data-desc-texto="Sistema de extracción de datos web combinado con modelos de lenguaje para procesar y estructurar información no estructurada en tiempo real. Ideal para monitorización competitiva y generación de leads." data-desc-tech="Python,Scrapy,OpenAI API,PostgreSQL">
+              <div class="video-wrapper"><video preload="metadata" poster="3.png" muted playsinline><source src="1.mp4" type="video/mp4"></video></div>
+              <div class="video-card-body"><h3>Scraper + IA</h3><p>Web Scraping</p></div>
+            </div>
+            <div class="card video-card" data-video-src="2.mp4" data-video-poster="4.png" data-video-titulo="Proceso Reclutador+IA" data-desc-titulo="Reclutador + IA" data-desc-subtitulo="Automatización de RRHH" data-desc-texto="Pipeline automatizado que filtra currículums, evalúa candidatos mediante IA y agenda entrevistas sin intervención humana. Reduce el tiempo de contratación hasta en un 70%." data-desc-tech="Node.js,Express,MongoDB,LangChain">
+              <div class="video-wrapper"><video preload="metadata" poster="4.png" muted playsinline><source src="2.mp4" type="video/mp4"></video></div>
+              <div class="video-card-body"><h3>Reclutador+IA</h3><p>Automatización RRHH</p></div>
+            </div>
+            <div class="card video-card" data-video-src="3.mp4" data-video-poster="5.png" data-video-titulo="EverWall App+IA" data-desc-titulo="EverWall App + IA" data-desc-subtitulo="TypeScript, AWS" data-desc-texto="Aplicación de gestión de eventos con moderación de contenido asistida por IA. Los mensajes de los asistentes se filtran y clasifican automáticamente antes de mostrarse en pantallas." data-desc-tech="TypeScript,AWS Lambda,DynamoDB,React">
+              <div class="video-wrapper"><video preload="metadata" poster="5.png" muted playsinline><source src="3.mp4" type="video/mp4"></video></div>
+              <div class="video-card-body"><h3>EverWall App</h3><p>TypeScript, AWS</p></div>
+            </div>
+            <div class="card video-card" data-video-src="4.mp4" data-video-poster="6.png" data-video-titulo="Tienda App" data-desc-titulo="Tienda App" data-desc-subtitulo="Node.js, MongoDB" data-desc-texto="E-commerce completo con panel de administración, gestión de inventario y pasarela de pagos. Arquitectura escalable preparada para alto tráfico." data-desc-tech="Node.js,Express,MongoDB,Stripe">
+              <div class="video-wrapper"><video preload="metadata" poster="6.png" muted playsinline><source src="4.mp4" type="video/mp4"></video></div>
+              <div class="video-card-body"><h3>Tienda App</h3><p>Node.js, MongoDB</p></div>
+            </div>
+            <div class="card video-card" data-video-src="5.mp4" data-video-poster="7.png" data-video-titulo="Voice-to-LLM Assistant" data-desc-titulo="Voice-to-LLM" data-desc-subtitulo="Serverless, LLM" data-desc-texto="Asistente de voz que transcribe audio en tiempo real, lo procesa con un modelo de lenguaje y devuelve respuestas contextuales. Funciona sobre infraestructura serverless." data-desc-tech="AWS Transcribe,OpenAI,Python,Serverless">
+              <div class="video-wrapper"><video preload="metadata" poster="7.png" muted playsinline><source src="5.mp4" type="video/mp4"></video></div>
+              <div class="video-card-body"><h3>Voice-to-LLM</h3><p>Serverless, LLM</p></div>
+            </div>
+            <div class="card video-card" data-video-src="6.mp4" data-video-poster="8.png" data-video-titulo="Proyecto 6" data-desc-titulo="Proyecto 6" data-desc-subtitulo="Próximamente" data-desc-texto="Un nuevo proyecto está en camino. Pronto compartiré más detalles sobre esta iniciativa enfocada en automatización inteligente y experiencias de usuario aumentadas por IA." data-desc-tech="Por definir">
+              <div class="video-wrapper"><video preload="metadata" poster="8.png" muted playsinline><source src="6.mp4" type="video/mp4"></video></div>
+              <div class="video-card-body"><h3>Proyecto 6</h3><p>Próximamente</p></div>
+            </div>
+          </div>
         </div>
-        <div class="card video-card" data-video-src="2.mp4" data-video-poster="4.png" data-video-titulo="Proceso Reclutador+IA">
-          <div class="video-wrapper"><video preload="metadata" poster="4.png" muted playsinline><source src="2.mp4" type="video/mp4"></video></div>
-          <div class="video-card-body"><h3>Reclutador+IA</h3><p>Automatización RRHH</p></div>
+
+        <!-- Mitad derecha: panel de descripción dinámica -->
+        <div class="proyectos-derecha" id="proyectos-derecha">
+          <div class="descripcion-panel" id="descripcion-panel">
+            <h2 id="desc-titulo">Explora los proyectos</h2>
+            <div class="desc-subtitulo" id="desc-subtitulo">Elige un proyecto para consultar su stack técnico</div>
+            <p class="desc-texto" id="desc-texto">Cada proyecto combina desarrollo fullstack con inteligencia artificial para resolver problemas reales de negocio. Descubre los detalles técnicos y el impacto de cada solución.</p>
+            <div class="desc-tecnologias" id="desc-tecnologias"></div>
+          </div>
         </div>
-        <div class="card video-card" data-video-src="3.mp4" data-video-poster="5.png" data-video-titulo="EverWall App+IA">
-          <div class="video-wrapper"><video preload="metadata" poster="5.png" muted playsinline><source src="3.mp4" type="video/mp4"></video></div>
-          <div class="video-card-body"><h3>EverWall App</h3><p>TypeScript, AWS</p></div>
-        </div>
-        <div class="card video-card" data-video-src="4.mp4" data-video-poster="6.png" data-video-titulo="Tienda App">
-          <div class="video-wrapper"><video preload="metadata" poster="6.png" muted playsinline><source src="4.mp4" type="video/mp4"></video></div>
-          <div class="video-card-body"><h3>Tienda App</h3><p>Node.js, MongoDB</p></div>
-        </div>
-        <div class="card video-card" data-video-src="5.mp4" data-video-poster="7.png" data-video-titulo="Voice-to-LLM Assistant">
-          <div class="video-wrapper"><video preload="metadata" poster="7.png" muted playsinline><source src="5.mp4" type="video/mp4"></video></div>
-          <div class="video-card-body"><h3>Voice-to-LLM</h3><p>Serverless, LLM</p></div>
-        </div>
-        <div class="card video-card" data-video-src="6.mp4" data-video-poster="8.png" data-video-titulo="Proyecto 6">
-          <div class="video-wrapper"><video preload="metadata" poster="8.png" muted playsinline><source src="6.mp4" type="video/mp4"></video></div>
-          <div class="video-card-body"><h3>Proyecto 6</h3><p>Próximamente</p></div>
-        </div>
+
       </div>
     </div>
 
@@ -504,6 +631,10 @@
       vistas[index].classList.add('activa');
       navLinks[index].classList.add('active');
       window.scrollTo(0, 0);
+      if (index === 1) {
+        resetDescripcion();
+        document.querySelectorAll('.video-card').forEach(c => c.classList.remove('activa-card'));
+      }
     }
 
     navInicio.addEventListener('click', () => cambiarVista(0));
@@ -511,6 +642,82 @@
     navProyectos.addEventListener('click', () => cambiarVista(1));
     navContacto.addEventListener('click', () => cambiarVista(2));
 
+    // --- Lógica de descripción dinámica (solo escritorio) ---
+    const descPanel = document.getElementById('descripcion-panel');
+    const descTitulo = document.getElementById('desc-titulo');
+    const descSubtitulo = document.getElementById('desc-subtitulo');
+    const descTexto = document.getElementById('desc-texto');
+    const descTecnologias = document.getElementById('desc-tecnologias');
+
+    const defaultDesc = {
+      titulo: 'Explora los proyectos',
+      subtitulo: 'Elige un proyecto para consultar su stack técnico',
+      texto: 'Cada proyecto combina desarrollo fullstack con inteligencia artificial para resolver problemas reales de negocio. Descubre los detalles técnicos y el impacto de cada solución.',
+      tech: []
+    };
+
+    function renderDescripcion(data) {
+      descTitulo.textContent = data.titulo;
+      descSubtitulo.textContent = data.subtitulo;
+      descTexto.textContent = data.texto;
+      descTecnologias.innerHTML = '';
+      if (data.tech && data.tech.length) {
+        data.tech.forEach(t => {
+          if (!t.trim()) return;
+          const span = document.createElement('span');
+          span.textContent = t.trim();
+          descTecnologias.appendChild(span);
+        });
+      }
+    }
+
+    function setDescripcionConTransicion(data) {
+      if (!descPanel) return;
+      if (window.innerWidth <= 900) return;
+      descPanel.classList.add('cambiando');
+      setTimeout(() => {
+        renderDescripcion(data);
+        descPanel.classList.remove('cambiando');
+      }, 180);
+    }
+
+    function resetDescripcion() {
+      if (!descPanel) return;
+      if (window.innerWidth <= 900) return;
+      descPanel.classList.add('cambiando');
+      setTimeout(() => {
+        renderDescripcion(defaultDesc);
+        descPanel.classList.remove('cambiando');
+      }, 180);
+    }
+
+    document.querySelectorAll('.video-card').forEach(card => {
+      card.addEventListener('mouseenter', () => {
+        if (window.innerWidth <= 900) return;
+        document.querySelectorAll('.video-card').forEach(c => c.classList.remove('activa-card'));
+        card.classList.add('activa-card');
+
+        const tech = (card.dataset.descTech || '').split(',').filter(Boolean);
+        const data = {
+          titulo: card.dataset.descTitulo || '',
+          subtitulo: card.dataset.descSubtitulo || '',
+          texto: card.dataset.descTexto || '',
+          tech: tech
+        };
+        setDescripcionConTransicion(data);
+      });
+    });
+
+    const proyectosIzquierda = document.querySelector('.proyectos-izquierda');
+    if (proyectosIzquierda) {
+      proyectosIzquierda.addEventListener('mouseleave', () => {
+        if (window.innerWidth <= 900) return;
+        document.querySelectorAll('.video-card').forEach(c => c.classList.remove('activa-card'));
+        resetDescripcion();
+      });
+    }
+
+    // --- Modal de video ---
     const videoModalOverlay = document.getElementById('video-modal-overlay');
     const videoModalCerrar = document.getElementById('video-modal-cerrar');
     const videoModalPlayer = document.getElementById('video-modal-player');
@@ -541,6 +748,7 @@
     videoModalOverlay.addEventListener('click', (e) => { if (e.target === videoModalOverlay) cerrarVideoModal(); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') cerrarVideoModal(); });
 
+    // --- Typewriter efecto ---
     (function () {
       const textoFinal = "Desarrollador Fullstack & IA.";
       const letrasError = 'abcdefghijk';
